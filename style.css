@@ -1,6 +1,8 @@
+cat > /workspaces/my-BARISTA/style.css << 'EOF'
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body { font-family: 'Georgia', serif; color: #333; }
 
+/* ナビゲーション */
 nav {
   display: flex;
   justify-content: space-between;
@@ -16,7 +18,9 @@ nav {
 .nav-links { display: flex; list-style: none; gap: 30px; align-items: center; }
 .nav-links a { text-decoration: none; color: #333; font-size: 14px; }
 .contact-btn { background: #333; color: #fff !important; padding: 8px 18px; border-radius: 2px; }
+.nav-toggle { display: none; background: none; border: none; font-size: 24px; cursor: pointer; }
 
+/* ヒーロー */
 .hero {
   height: 100vh;
   background: url('https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=1200&fit=crop') center/cover no-repeat;
@@ -27,22 +31,20 @@ nav {
 .hero-content { color: #fff; max-width: 500px; }
 .hero-content h1 { font-size: 42px; margin-bottom: 16px; text-shadow: 1px 1px 4px rgba(0,0,0,0.6); }
 .hero-content p { font-size: 14px; line-height: 1.8; margin-bottom: 30px; text-shadow: 1px 1px 3px rgba(0,0,0,0.6); }
-.hero-buttons { display: flex; gap: 16px; }
+.hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; }
 .btn-menu { background: #5a3e2b; color: #fff; padding: 10px 24px; text-decoration: none; font-size: 13px; }
 .btn-address { background: rgba(255,255,255,0.2); border: 1px solid #fff; color: #fff; padding: 10px 24px; text-decoration: none; font-size: 13px; }
 
+/* メニュー */
 .menu { padding: 80px 60px; background: #f9f6f2; }
 .menu h2 { font-size: 28px; margin-bottom: 40px; letter-spacing: 3px; }
 .menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
-.menu-item img {
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
-}
+.menu-item img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
 .menu-item h3 { font-size: 14px; margin-top: 12px; letter-spacing: 1px; }
 .menu-item .jp { font-size: 12px; color: #666; margin-top: 4px; }
 .menu-item .price { font-size: 15px; margin-top: 8px; }
 
+/* アドレス */
 .address {
   padding: 80px 60px;
   background: url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1200&fit=crop') center/cover no-repeat;
@@ -51,4 +53,39 @@ nav {
 .address h2 { font-size: 28px; letter-spacing: 3px; margin-bottom: 20px; }
 .address p { font-size: 14px; line-height: 2; }
 
+/* フッター */
 footer { background: #222; color: #fff; text-align: center; padding: 16px; font-size: 13px; }
+
+/* ===== スマホ対応 ===== */
+@media (max-width: 768px) {
+  nav { padding: 16px 20px; }
+  .nav-toggle { display: block; }
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 60px;
+    left: 0;
+    width: 100%;
+    background: #fff;
+    padding: 20px;
+    gap: 16px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  }
+  .nav-links.open { display: flex; }
+
+  .hero { padding: 20px; justify-content: center; text-align: center; }
+  .hero-content h1 { font-size: 28px; }
+  .hero-buttons { justify-content: center; }
+
+  .menu { padding: 60px 20px; }
+  .menu-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+
+  .address { padding: 60px 20px; }
+}
+
+@media (max-width: 480px) {
+  .menu-grid { grid-template-columns: 1fr 1fr; }
+  .hero-content h1 { font-size: 24px; }
+}
+EOF
