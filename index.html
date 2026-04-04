@@ -1,3 +1,4 @@
+cat > /workspaces/my-BARISTA/index.html << 'EOF'
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -10,7 +11,8 @@
 
   <nav>
     <div class="nav-logo">BARISTA</div>
-    <ul class="nav-links">
+    <button class="nav-toggle" onclick="toggleMenu()">☰</button>
+    <ul class="nav-links" id="nav-links">
       <li><a href="#">Service</a></li>
       <li><a href="#">Works</a></li>
       <li><a href="#">About</a></li>
@@ -33,7 +35,7 @@
     <h2>MENU</h2>
     <div class="menu-grid">
       <div class="menu-item">
-        <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?w=300&h=200&fit=crop" alt="Caffe Latte">
+        <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?w=300&h=300&fit=crop" alt="Caffe Latte">
         <h3>CAFFE LATTE</h3>
         <p class="jp">カフェラテ</p>
         <p class="price">¥ 450</p>
@@ -57,7 +59,7 @@
         <p class="price">¥ 480</p>
       </div>
       <div class="menu-item">
-        <img src="https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?w=300&h=200&fit=crop" alt="Espresso">
+        <img src="https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?w=300&h=300&fit=crop" alt="Espresso">
         <h3>ESPRESSO</h3>
         <p class="jp">エスプレッソ</p>
         <p class="price">¥ 480</p>
@@ -77,5 +79,13 @@
     <p>@Awesome Coffee</p>
   </footer>
 
+  <script>
+    function toggleMenu() {
+      const nav = document.getElementById('nav-links');
+      nav.classList.toggle('open');
+    }
+  </script>
+
 </body>
 </html>
+EOF
